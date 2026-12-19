@@ -14,7 +14,7 @@ public class DownloadUtil {
             Library lib = Library.builder()
                     .groupId("org{}mariadb{}jdbc") // "{}" is replaced with ".", useful to avoid unwanted changes made by maven-shade-plugin
                     .artifactId("mariadb-java-client")
-                    .version("3.5.10")
+                    .version("4.0.0")
                     .build();
             Library lib2 = Library.builder()
                     .groupId("org{}slf4j") // "{}" is replaced with ".", useful to avoid unwanted changes made by maven-shade-plugin
@@ -24,7 +24,7 @@ public class DownloadUtil {
             Library lib3 = Library.builder()
                     .groupId("org{}xerial") // "{}" is replaced with ".", useful to avoid unwanted changes made by maven-shade-plugin
                     .artifactId("sqlite-jdbc")
-                    .version("3.53.4.0")
+                    .version("3.55.0.0")
                     .build();
             Library lib4 = Library.builder()
                     .groupId("com{}zaxxer") // "{}" is replaced with ".", useful to avoid unwanted changes made by maven-shade-plugin

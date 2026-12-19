@@ -7,7 +7,7 @@
     <parent>
         <artifactId>SimpleGems</artifactId>
         <groupId>me.refracdevelopment</groupId>
-        <version>26.7.2</version>
+        <version>26.7.3</version>
     </parent>
 
     <artifactId>SimpleGems-Spigot</artifactId>
@@ -174,7 +174,7 @@
         <dependency>
             <groupId>com.github.cryptomorin</groupId>
             <artifactId>XSeries</artifactId>
-            <version>14.0.0</version>
+            <version>14.1.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>

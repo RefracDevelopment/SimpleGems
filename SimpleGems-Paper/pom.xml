@@ -7,7 +7,7 @@
   <parent>
     <artifactId>SimpleGems</artifactId>
     <groupId>me.refracdevelopment</groupId>
-    <version>26.7.2</version>
+    <version>26.7.3</version>
   </parent>
 
   <artifactId>SimpleGems-Paper</artifactId>
@@ -124,7 +124,7 @@
     <dependency>
       <groupId>io.papermc.paper</groupId>
       <artifactId>paper-api</artifactId>
-      <version>[26.3.build,)</version>
+      <version>[26.4.build,)</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
@@ -166,7 +166,7 @@
     <dependency>
       <groupId>com.github.cryptomorin</groupId>
       <artifactId>XSeries</artifactId>
-      <version>14.0.0</version>
+      <version>14.1.0</version>
       <scope>compile</scope>
     </dependency>
     <dependency>
