@@ -83,15 +83,13 @@ public class SQLiteManager {
      * @param info The table info between the round VALUES() brackets.
      */
     public void createTable(String name, String info) {
-        new Thread(() -> {
-            try (Connection resource = getConnection(); PreparedStatement statement = resource.prepareStatement("CREATE TABLE IF NOT EXISTS " + name + "(" + info + ");")) {
-                statement.execute();
-                statement.closeOnCompletion();
-            } catch (SQLException exception) {
-                RyMessageUtils.sendConsole(true, "An error occurred while creating database table " + name + ".");
-                exception.printStackTrace();
-            }
-        }).start();
+        try (Connection resource = getConnection(); PreparedStatement statement = resource.prepareStatement("CREATE TABLE IF NOT EXISTS " + name + "(" + info + ");")) {
+            statement.execute();
+            statement.closeOnCompletion();
+        } catch (SQLException exception) {
+            RyMessageUtils.sendConsole(true, "An error occurred while creating database table " + name + ".");
+            exception.printStackTrace();
+        }
     }
 
     /**
@@ -101,19 +99,17 @@ public class SQLiteManager {
      * @param values The values to be inserted into the statement.
      */
     public void execute(String query, Object... values) {
-        new Thread(() -> {
-            try (Connection resource = getConnection(); PreparedStatement statement = resource.prepareStatement(query)) {
-                for (int i = 0; i < values.length; i++)
-                    statement.setObject((i + 1), values[i]);
+        try (Connection resource = getConnection(); PreparedStatement statement = resource.prepareStatement(query)) {
+            for (int i = 0; i < values.length; i++)
+                statement.setObject((i + 1), values[i]);
 
-                statement.execute();
-                statement.closeOnCompletion();
-            } catch (SQLException exception) {
-                RyMessageUtils.sendConsole(true, "An error occurred while executing an update on the database.");
-                RyMessageUtils.sendConsole(true, "SQLite#execute : " + query);
-                exception.printStackTrace();
-            }
-        }).start();
+            statement.execute();
+            statement.closeOnCompletion();
+        } catch (SQLException exception) {
+            RyMessageUtils.sendConsole(true, "An error occurred while executing an update on the database.");
+            RyMessageUtils.sendConsole(true, "SQLite#execute : " + query);
+            exception.printStackTrace();
+        }
     }
 
     /**
@@ -124,22 +120,20 @@ public class SQLiteManager {
      * @param values   The values to be inserted into the statement.
      */
     public void select(String query, SelectCall callback, Object... values) {
-        new Thread(() -> {
-            try (Connection resource = getConnection(); PreparedStatement statement = resource.prepareStatement(query)) {
-                for (int i = 0; i < values.length; i++)
-                    statement.setObject((i + 1), values[i]);
+        try (Connection resource = getConnection(); PreparedStatement statement = resource.prepareStatement(query)) {
+            for (int i = 0; i < values.length; i++)
+                statement.setObject((i + 1), values[i]);
 
-                callback.call(statement.executeQuery());
-                statement.closeOnCompletion();
-            } catch (SQLException exception) {
-                RyMessageUtils.sendConsole(true, "An error occurred while executing a query on the database.");
-                RyMessageUtils.sendConsole(true, "SQLite#select : " + query);
-                exception.printStackTrace();
-            }
-        }).start();
+            callback.call(statement.executeQuery());
+            statement.closeOnCompletion();
+        } catch (SQLException exception) {
+            RyMessageUtils.sendConsole(true, "An error occurred while executing a query on the database.");
+            RyMessageUtils.sendConsole(true, "SQLite#select : " + query);
+            exception.printStackTrace();
+        }
     }
 
-    public void updatePlayer(String uuid, String name, double gems) {
+    public void updatePlayer(String uuid, String name, long gems) {
         execute("UPDATE SimpleGems SET name=?, gems=? WHERE uuid=?", name, gems, uuid);
     }
 }

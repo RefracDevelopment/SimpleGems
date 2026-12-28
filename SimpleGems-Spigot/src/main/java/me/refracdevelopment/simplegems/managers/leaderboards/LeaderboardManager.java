@@ -14,7 +14,7 @@ import java.util.*;
 public class LeaderboardManager {
 
     private SimpleGems plugin;
-    private Map<String, Double> cachedMap;
+    private Map<String, Long> cachedMap;
 
     public LeaderboardManager() {
         plugin = SimpleGems.getInstance();
@@ -37,7 +37,7 @@ public class LeaderboardManager {
                 SimpleGems.getInstance().getMySQLManager().select("SELECT * FROM SimpleGems ORDER BY gems DESC", resultSet -> {
                     while (resultSet.next()) {
                         String name = resultSet.getString("name");
-                        double gems = resultSet.getDouble("gems");
+                        long gems = resultSet.getLong("gems");
 
                         cachedMap.put(name, gems);
                     }
@@ -50,7 +50,7 @@ public class LeaderboardManager {
                 SimpleGems.getInstance().getSqLiteManager().select("SELECT * FROM SimpleGems ORDER BY gems DESC", resultSet -> {
                     while (resultSet.next()) {
                         String name = resultSet.getString("name");
-                        double gems = resultSet.getDouble("gems");
+                        long gems = resultSet.getLong("gems");
 
                         cachedMap.put(name, gems);
                     }
@@ -80,12 +80,12 @@ public class LeaderboardManager {
 
         int placement = 1;
 
-        long entries = SimpleGems.getInstance().getSettings().GEMS_TOP_ENTRIES + 1;
+        int entries = (SimpleGems.getInstance().getSettings().GEMS_TOP_ENTRIES + 1);
 
-        if (page >= 1 && cachedMap.size() >= entries * page) {
-            for (Map.Entry<String, Double> entry : cachedMap.entrySet().stream().skip(entries * page).toList()) {
+        if (page >= 1 && cachedMap.size() >= (long)entries * page) {
+            for (Map.Entry<String, Long> entry : cachedMap.entrySet().stream().skip((long)entries * page).toList()) {
                 String key = entry.getKey();
-                long gems = Long.parseLong(String.valueOf(entry.getValue()));
+                long gems = entry.getValue();
 
                 if (placement == entries)
                     break;
@@ -102,9 +102,9 @@ public class LeaderboardManager {
                 placement++;
             }
         } else {
-            for (Map.Entry<String, Double> entry : cachedMap.entrySet()) {
+            for (Map.Entry<String, Long> entry : cachedMap.entrySet()) {
                 String key = entry.getKey();
-                long gems = Long.parseLong(String.valueOf(entry.getValue()));
+                long gems = entry.getValue();
 
                 if (placement == entries)
                     break;
@@ -123,13 +123,13 @@ public class LeaderboardManager {
         }
     }
 
-    private Map<String, Double> sortByValue(Map<String, Double> unsortMap) {
-        List<Map.Entry<String, Double>> list = new LinkedList<>(unsortMap.entrySet());
+    private Map<String, Long> sortByValue(Map<String, Long> unsortMap) {
+        List<Map.Entry<String, Long>> list = new LinkedList<>(unsortMap.entrySet());
         list.sort(Map.Entry.comparingByValue(Collections.reverseOrder()));
 
-        Map<String, Double> sortedMap = new LinkedHashMap<>();
+        Map<String, Long> sortedMap = new LinkedHashMap<>();
 
-        for (Map.Entry<String, Double> entry : list)
+        for (Map.Entry<String, Long> entry : list)
             sortedMap.put(entry.getKey(), entry.getValue());
 
         return sortedMap;

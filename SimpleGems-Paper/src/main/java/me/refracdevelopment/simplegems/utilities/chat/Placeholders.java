@@ -15,7 +15,7 @@ public class Placeholders {
         placeholder = placeholder.replace("%prefix%", SimpleGems.getInstance().getLocaleFile().getString("prefix"));
 
         if (sender instanceof Player player) {
-            double gems = SimpleGems.getInstance().getGemsAPI().getGems(player);
+            long gems = SimpleGems.getInstance().getGemsAPI().getGems(player);
 
             placeholder = placeholder.replace("%player%", player.getName());
             placeholder = placeholder.replace("%gems%", String.valueOf(gems));
@@ -40,7 +40,7 @@ public class Placeholders {
         placeholders.add("prefix", SimpleGems.getInstance().getLocaleFile().getString("prefix"));
 
         if (sender instanceof Player player) {
-            double gems = SimpleGems.getInstance().getGemsAPI().getGems(player);
+            long gems = SimpleGems.getInstance().getGemsAPI().getGems(player);
 
             placeholders.add("player", player.getName());
             placeholders.add("gems", String.valueOf(gems));
@@ -65,7 +65,7 @@ public class Placeholders {
         placeholders.add("prefix", SimpleGems.getInstance().getLocaleFile().getString("prefix"));
 
         if (sender instanceof Player player) {
-            double gems = SimpleGems.getInstance().getGemsAPI().getGems(player);
+            long gems = SimpleGems.getInstance().getGemsAPI().getGems(player);
 
             placeholders.add("player", player.getName());
             placeholders.add("gems", String.valueOf(gems));
@@ -73,7 +73,7 @@ public class Placeholders {
             placeholders.add("gems_decimal", Methods.formatDecimal(gems));
             placeholders.add("displayname", player.getDisplayName());
         } else {
-            double gems = Methods.getOfflineGems(sender);
+            long gems = Methods.getOfflineGems(sender);
 
             placeholders.add("player", sender.getName());
             placeholders.add("gems", String.valueOf(gems));

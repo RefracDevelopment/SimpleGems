@@ -1,5 +1,8 @@
 # en_US translation by Refrac
 
+# Config version used for automated updating
+version: "1"
+
 # Plugin Message Prefix
 prefix: '<gradient:#8A2387:#E94057:#F27121:0>SimpleGems &8| &r'
 
@@ -36,12 +39,14 @@ gems-deposited: '&eYou''ve deposited &c%gems_formatted% &egems.'
 gems-received: '&d%player% &ejust paid you &c%gems_formatted% &egems.'
 gems-given: '&eYou''ve given &c%gems_formatted% &egems to &d%target%&e.'
 gems-gained: '&eYou''ve received &c%gems_formatted% &egems.'
-gems-taken: '&eYou''ve taken &c%gems_formatted% &egems from &d%target%&b.'
+gems-taken: '&eYou''ve taken &c%gems_formatted% &egems from &d%target%&e.'
 gems-lost: '&eYou''ve lost &c%gems_formatted% &egems.'
 gems-set: '&eYou''ve set &d%target%''s &egems to &c%gems_formatted%&e.'
 gems-setted: '&eYour gems have been set to &c%gems_formatted%&e.'
 starting-gems-received: '&eYou''ve received &c%gems_formatted% &egems for being a new player!'
 no-leaderboard-data: '&cNo leaderboard data could be found.'
+gems-reclaimed: '&eYou''ve reclaimed &c%gems_formatted% &egems into your account!'
+reclaim-failed: '&cThe reclaim failed due to no valid legacy gems found.'
 
 # Help Command
 command-help-title: '&fAvailable Commands:'
@@ -88,3 +93,6 @@ command-reset-description: 'Allows you to reset a player''s data or the entire d
 
 # Random Give Command
 command-random-give-description: 'Allows you to give someone a random amount of gems.'
+
+# Reclaim Command
+command-reclaim-description: 'Allows you to reclaim invalid withdrawed gems due to update breaking changes.'

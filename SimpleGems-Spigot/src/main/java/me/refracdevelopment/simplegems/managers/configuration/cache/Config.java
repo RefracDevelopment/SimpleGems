@@ -7,10 +7,11 @@ import java.util.List;
 public class Config {
 
     // Settings
-    public double STARTING_GEMS;
+    public long STARTING_GEMS;
     public long LEADERBOARD_UPDATE_INTERVAL;
     public String DATA_TYPE;
     public boolean CHECK_FOR_UPDATES;
+    public boolean BSTATS;
     public long AUTO_SAVING_INTERVAL;
     public boolean SHOULD_BROADCAST_AUTO_SAVING;
 
@@ -36,10 +37,11 @@ public class Config {
 
     public void loadConfig() {
         // Settings
-        STARTING_GEMS = SimpleGems.getInstance().getConfigFile().getDouble("starting-gems");
+        STARTING_GEMS = SimpleGems.getInstance().getConfigFile().getLong("starting-gems");
         LEADERBOARD_UPDATE_INTERVAL = SimpleGems.getInstance().getConfigFile().getLong("leaderboard-update-interval");
         DATA_TYPE = SimpleGems.getInstance().getConfigFile().getString("data-type");
         CHECK_FOR_UPDATES = SimpleGems.getInstance().getConfigFile().getBoolean("check-for-updates");
+        BSTATS = SimpleGems.getInstance().getConfigFile().getBoolean("bstats");
         AUTO_SAVING_INTERVAL = SimpleGems.getInstance().getConfigFile().getLong("auto-saving-interval");
         SHOULD_BROADCAST_AUTO_SAVING = SimpleGems.getInstance().getConfigFile().getBoolean("broadcast-auto-saving");
 

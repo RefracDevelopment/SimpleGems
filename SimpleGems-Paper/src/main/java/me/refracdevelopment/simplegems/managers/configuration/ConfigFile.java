@@ -67,6 +67,11 @@ public class ConfigFile extends YamlConfiguration {
     }
 
     @Override
+    public long getLong(String path) {
+        return super.getLong(path, 0);
+    }
+
+    @Override
     public boolean getBoolean(String path) {
         return super.getBoolean(path, true);
     }

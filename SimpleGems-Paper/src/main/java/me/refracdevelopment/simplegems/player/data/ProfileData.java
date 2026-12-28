@@ -26,7 +26,7 @@ public class ProfileData {
             case MYSQL:
                 getPlugin().getMySQLManager().select("SELECT * FROM SimpleGems WHERE uuid=?", resultSet -> {
                     if (resultSet.next()) {
-                        getGems().setAmount(resultSet.getDouble("gems"));
+                        getGems().setAmount(resultSet.getLong("gems"));
                     } else {
                         getPlugin().getMySQLManager().execute("INSERT INTO SimpleGems (uuid, name, gems) VALUES (?,?,?)",
                                 uuid.toString(), name, 0L);
@@ -36,7 +36,7 @@ public class ProfileData {
             case SQLITE:
                 getPlugin().getSqLiteManager().select("SELECT * FROM SimpleGems WHERE uuid=?", resultSet -> {
                     if (resultSet.next()) {
-                        getGems().setAmount(resultSet.getDouble("gems"));
+                        getGems().setAmount(resultSet.getLong("gems"));
                     } else {
                         getPlugin().getSqLiteManager().execute("INSERT INTO SimpleGems (uuid, name, gems) VALUES (?,?,?)",
                                 uuid.toString(), name, 0L);

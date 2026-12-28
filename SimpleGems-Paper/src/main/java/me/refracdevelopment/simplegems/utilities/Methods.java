@@ -11,6 +11,7 @@ import me.refracdevelopment.simplegems.player.data.ProfileData;
 import me.refracdevelopment.simplegems.utilities.chat.Placeholders;
 import me.refracdevelopment.simplegems.utilities.chat.RyMessageUtils;
 import me.refracdevelopment.simplegems.utilities.chat.StringPlaceholders;
+import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -24,53 +25,57 @@ import java.util.Locale;
 @UtilityClass
 public class Methods {
 
-    public void setOfflineGems(OfflinePlayer player, double amount) {
+    public void setOfflineGems(OfflinePlayer player, long amount) {
         ProfileData profile = SimpleGems.getInstance().getGemsAPI().getProfileData(player);
 
-        if (profile == null)
+        if (profile == null) {
+            RyMessageUtils.sendPluginMessage(Bukkit.getConsoleSender(), "invalid-player");
             return;
+        }
 
         profile.getGems().setAmount(amount);
 
         Tasks.runAsync(profile::save);
     }
 
-    public void giveOfflineGems(OfflinePlayer player, double amount) {
+    public void giveOfflineGems(OfflinePlayer player, long amount) {
         ProfileData profile = SimpleGems.getInstance().getGemsAPI().getProfileData(player);
 
-        if (profile == null)
+        if (profile == null) {
+            RyMessageUtils.sendPluginMessage(Bukkit.getConsoleSender(), "invalid-player");
             return;
+        }
 
-        profile.getGems().incrementAmount(amount);
-
-        Tasks.runAsync(profile::save);
+        setOfflineGems(player, getOfflineGems(player) + amount);
     }
 
-    public void takeOfflineGems(OfflinePlayer player, double amount) {
+    public void takeOfflineGems(OfflinePlayer player, long amount) {
         ProfileData profile = SimpleGems.getInstance().getGemsAPI().getProfileData(player);
 
-        if (profile == null)
+        if (profile == null) {
+            RyMessageUtils.sendPluginMessage(Bukkit.getConsoleSender(), "invalid-player");
             return;
+        }
 
-        profile.getGems().decrementAmount(amount);
-
-        Tasks.runAsync(profile::save);
+        setOfflineGems(player, getOfflineGems(player) - amount);
     }
 
-    public double getOfflineGems(OfflinePlayer player) {
+    public long getOfflineGems(OfflinePlayer player) {
         ProfileData profile = SimpleGems.getInstance().getGemsAPI().getProfileData(player);
 
-        if (profile == null)
-            return 0.0;
+        if (profile == null) {
+            RyMessageUtils.sendPluginMessage(Bukkit.getConsoleSender(), "invalid-player");
+            return 0;
+        }
 
         return profile.getGems().getAmount();
     }
 
-    public boolean hasOfflineGems(OfflinePlayer player, double amount) {
+    public boolean hasOfflineGems(OfflinePlayer player, long amount) {
         return getOfflineGems(player) >= amount;
     }
 
-    public void payGems(Player player, Player target, double amount, boolean silent) {
+    public void payGems(Player player, Player target, long amount, boolean silent) {
         ProfileData profile = SimpleGems.getInstance().getProfileManager().getProfile(player.getUniqueId()).getData();
         ProfileData targetProfile = SimpleGems.getInstance().getProfileManager().getProfile(target.getUniqueId()).getData();
 
@@ -105,8 +110,13 @@ public class Methods {
         RyMessageUtils.sendPluginMessage(target, "gems-received", placeholders.add("player", player.getName()).build());
     }
 
-    public void payOfflineGems(Player player, OfflinePlayer target, double amount) {
+    public void payOfflineGems(Player player, OfflinePlayer target, long amount) {
         ProfileData profile = SimpleGems.getInstance().getProfileManager().getProfile(player.getUniqueId()).getData();
+
+        if (profile == null) {
+            RyMessageUtils.sendPluginMessage(Bukkit.getConsoleSender(), "invalid-player");
+            return;
+        }
 
         StringPlaceholders placeholders = StringPlaceholders.builder()
                 .addAll(Placeholders.setOfflinePlaceholders(target))
@@ -129,7 +139,7 @@ public class Methods {
         RyMessageUtils.sendPluginMessage(player, "gems-paid", placeholders);
     }
 
-    public void withdrawGems(Player player, double amount) {
+    public void withdrawGems(Player player, long amount) {
         ProfileData profile = SimpleGems.getInstance().getProfileManager().getProfile(player.getUniqueId()).getData();
 
         StringPlaceholders placeholders = StringPlaceholders.builder()
@@ -152,8 +162,8 @@ public class Methods {
         RyMessageUtils.sendPluginMessage(player, "gems-withdrawn", placeholders);
     }
 
-    public void giveGemsItem(Player player, double amount) {
-        ItemStack gemsItem = getGemsItem(player, amount);
+    public void giveGemsItem(Player player, long amount) {
+        ItemStack gemsItem = getGemsItem(player, amount, false);
 
         if (player.getInventory().firstEmpty() == -1) {
             player.getWorld().dropItem(player.getLocation(), gemsItem);
@@ -163,7 +173,7 @@ public class Methods {
         player.getInventory().addItem(gemsItem);
     }
 
-    public ItemStack getGemsItem(Player player, double amount) {
+    public ItemStack getGemsItem(Player player, long amount, boolean legacy) {
         String name = SimpleGems.getInstance().getSettings().GEMS_ITEM_NAME;
         String material = SimpleGems.getInstance().getSettings().GEMS_ITEM_MATERIAL;
         int durability = SimpleGems.getInstance().getSettings().GEMS_ITEM_DURABILITY;
@@ -193,12 +203,22 @@ public class Methods {
         item.setDurability(durability);
 
         NBT.modify(item.toItemStack(), nbt -> {
-            nbt.setDouble("gems-item-value", amount);
+            if (legacy)
+                nbt.setDouble("gems-item-value", (double) amount);
+            else
+                nbt.setLong("gems-item-value", amount);
         });
 
         ItemBuilder finalItem = item;
 
-        double foundValue = NBT.get(finalItem.toItemStack(), nbt -> (Double) nbt.getDouble("gems-item-value"));
+        long foundValue;
+        if (legacy) {
+            foundValue = NBT.get(finalItem.toItemStack(), nbt -> (Double) nbt.getDouble("gems-item-value")).longValue();
+        } else {
+            foundValue = NBT.get(finalItem.toItemStack(), nbt -> (Long) nbt.getLong("gems-item-value"));
+        }
+
+        long finalFoundValue = foundValue;
 
         finalItem.setName(RyMessageUtils.translate(player, name
                 .replace("%value%", String.valueOf(foundValue))
@@ -208,25 +228,25 @@ public class Methods {
         ));
 
         lore.forEach(line -> finalItem.addLoreLine(RyMessageUtils.translate(player, line
-                .replace("%value%", String.valueOf(foundValue))
-                .replace("%gems%", String.valueOf(foundValue))
-                .replace("%gems_formatted%", format(foundValue))
-                .replace("%gems_decimal%", formatDecimal(foundValue))
+                .replace("%value%", String.valueOf(finalFoundValue))
+                .replace("%gems%", String.valueOf(finalFoundValue))
+                .replace("%gems_formatted%", format(finalFoundValue))
+                .replace("%gems_decimal%", formatDecimal(finalFoundValue))
         )));
 
         return finalItem.toItemStack();
     }
 
-    public String formatDecimal(double amount) {
+    public String formatDecimal(long amount) {
         DecimalFormat decimalFormat = new DecimalFormat("###,###", DecimalFormatSymbols.getInstance(Locale.ENGLISH));
         decimalFormat.setMaximumFractionDigits(340);
 
         return decimalFormat.format(amount);
     }
 
-    public String format(double amount) {
+    public String format(long amount) {
         String fin = "none";
-        if (amount <= 0.0) {
+        if (amount <= 0) {
             fin = String.valueOf(0);
         } else if (amount >= 1.0E18) {
             fin = String.format("%.1fQT", amount / 1.0E18);

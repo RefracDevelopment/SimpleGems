@@ -7,10 +7,10 @@ import org.bukkit.entity.Player;
 @Getter
 public class GemsAddEvent extends SimpleEvent {
 
-    private final double gems;
+    private final long gems;
     private final Player target;
 
-    public GemsAddEvent(Player player, Player target, double amount) {
+    public GemsAddEvent(Player player, Player target, long amount) {
         super(player != null ? player : target);
 
         this.target = target;

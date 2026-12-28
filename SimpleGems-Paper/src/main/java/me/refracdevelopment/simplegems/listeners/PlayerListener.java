@@ -117,17 +117,16 @@ public class PlayerListener implements Listener {
 
         ItemStack item = player.getInventory().getItemInMainHand();
         ItemStack gemsItem;
-        ItemMeta itemMeta = item.getItemMeta();
 
-        if (itemMeta == null)
+        if (item.getItemMeta() == null)
             return;
 
-        double foundValue = NBT.get(item, nbt -> (Double) nbt.getDouble("gems-item-value"));
+        long foundValue = NBT.get(item, nbt -> (Long) nbt.getLong("gems-item-value"));
 
         if (foundValue > 0) {
-            gemsItem = Methods.getGemsItem(player, foundValue);
+            gemsItem = Methods.getGemsItem(player, foundValue, false);
 
-            if (gemsItem == null)
+            if (gemsItem == null || gemsItem.getItemMeta() == null)
                 return;
 
             if (!item.isSimilar(gemsItem))

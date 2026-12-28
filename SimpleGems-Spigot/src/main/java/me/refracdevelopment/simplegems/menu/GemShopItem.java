@@ -33,7 +33,7 @@ public class GemShopItem {
     private boolean skulls, headDatabase, messageEnabled, broadcastMessage, customData, glow, action, buyable, itemsAdder, openConfirmMenu;
     private int durability, slot, customModelData, amount;
     private List<String> lore, actions, commands, messages;
-    private double cost;
+    private long cost;
 
     public GemShopItem(String category, String item, boolean confirmationItem) {
         this.category = category;
@@ -58,7 +58,7 @@ public class GemShopItem {
         this.messageEnabled = section.getBoolean(getCategory() + ".items." + getItem() + ".message.enabled");
         this.broadcastMessage = section.getBoolean(getCategory() + ".items." + getItem() + ".message.broadcast");
         this.messages = section.getStringList(getCategory() + ".items." + getItem() + ".message.text");
-        this.cost = section.getDouble(getCategory() + ".items." + getItem() + ".cost");
+        this.cost = section.getLong(getCategory() + ".items." + getItem() + ".cost");
         this.slot = section.getInt(getCategory() + ".items." + getItem() + ".slot");
         this.permission = section.getString(getCategory() + ".items." + getItem() + ".permission", "");
         this.amount = section.getInt(getCategory() + ".items." + getItem() + ".amount");
@@ -101,9 +101,9 @@ public class GemShopItem {
             this.itemsAdder = false;
 
         if (section.get(getCategory() + ".openConfirmMenu") != null)
-            this.openConfirmMenu = section.getBoolean(getCategory() + ".openConfirmMenu", true);
+            this.openConfirmMenu = section.getBoolean(getCategory() + ".openConfirmMenu", false);
         else
-            this.openConfirmMenu = true;
+            this.openConfirmMenu = false;
     }
 
     public void sendMessage(Player player) {

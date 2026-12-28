@@ -92,18 +92,22 @@ public final class SimpleGems extends JavaPlugin {
         loadListeners();
         loadHooks();
 
-        Tasks.runAsync(() -> updateCheck(true));
-
         profileManager.saveTask();
 
-        new Metrics(this, 13117);
+        if (settings.BSTATS) {
+            new Metrics(this, 13117);
+        }
+
+        if (settings.CHECK_FOR_UPDATES) {
+            Tasks.runAsync(() -> updateCheck(true));
+        }
     }
 
     @Override
     public void onDisable() {
         // Plugin shutdown logic
         try {
-            profileManager.saveAllProfiles();
+            Tasks.runAsync(profileManager::saveAllProfiles);
 
             if (dataType == DataType.MYSQL)
                 mySQLManager.shutdown();
@@ -212,7 +216,8 @@ public final class SimpleGems extends JavaPlugin {
                     SetCommand.class,
                     ReloadCommand.class,
                     VersionCommand.class,
-                    RandomGiveCommand.class
+                    RandomGiveCommand.class,
+                    ReclaimCommand.class
             );
         } catch (NoSuchFieldException | IllegalAccessException e) {
             RyMessageUtils.sendPluginError("&cFailed to load commands.", e, true, true);

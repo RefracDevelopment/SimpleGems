@@ -7,9 +7,9 @@ import org.bukkit.entity.Player;
 @Getter
 public class GemsDepositEvent extends SimpleEvent {
 
-    private final double gems;
+    private final long gems;
 
-    public GemsDepositEvent(Player target, double amount) {
+    public GemsDepositEvent(Player target, long amount) {
         super(target);
 
         this.gems = amount;

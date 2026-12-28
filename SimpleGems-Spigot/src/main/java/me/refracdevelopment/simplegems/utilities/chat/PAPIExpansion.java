@@ -32,7 +32,7 @@ public class PAPIExpansion extends PlaceholderExpansion {
 
     @Override
     public String onPlaceholderRequest(Player player, String params) {
-        double gems = SimpleGems.getInstance().getGemsAPI().getGems(player);
+        long gems = SimpleGems.getInstance().getGemsAPI().getGems(player);
 
         switch (params) {
             case "balance":
@@ -45,7 +45,7 @@ public class PAPIExpansion extends PlaceholderExpansion {
                 if (params.startsWith("player_")) {
                     try {
                         int value = Integer.parseInt(params.replace("player_", "")) - 1;
-                        Map.Entry<String, Double> leaderboardMap = SimpleGems.getInstance().getLeaderboardManager()
+                        Map.Entry<String, Long> leaderboardMap = SimpleGems.getInstance().getLeaderboardManager()
                                 .getCachedMap().entrySet().stream().toList().get(value);
                         String name = leaderboardMap.getKey();
                         gems = leaderboardMap.getValue();

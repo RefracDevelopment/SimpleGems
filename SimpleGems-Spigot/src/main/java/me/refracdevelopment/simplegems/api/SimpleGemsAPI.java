@@ -74,7 +74,7 @@ public class SimpleGemsAPI {
      * @param player online player
      * @return online player's gems amount
      */
-    public double getGems(Player player) {
+    public long getGems(Player player) {
         if (getProfileData(player) == null)
             return 0;
 
@@ -87,7 +87,7 @@ public class SimpleGemsAPI {
      * @param player offline player
      * @return offline player's gems amount
      */
-    public double getOfflineGems(OfflinePlayer player) {
+    public long getOfflineGems(OfflinePlayer player) {
         return Methods.getOfflineGems(player);
     }
 
@@ -99,7 +99,7 @@ public class SimpleGemsAPI {
      * @param player player profile
      * @param amount gems to remove and turn into an item
      */
-    public void giveGemsItem(Player player, double amount) {
+    public void giveGemsItem(Player player, long amount) {
         if (getProfileData(player) == null)
             return;
 
@@ -114,8 +114,8 @@ public class SimpleGemsAPI {
      * @param amount The amount of the item.
      * @return an item stack to redeem gems
      */
-    public ItemStack getGemsItem(Player player, double amount) {
-        return Methods.getGemsItem(player, amount);
+    public ItemStack getGemsItem(Player player, long amount) {
+        return Methods.getGemsItem(player, amount, false);
     }
 
     /**
@@ -125,7 +125,7 @@ public class SimpleGemsAPI {
      * @param amount amount of gems to check
      * @return true - If the player has enough gems
      */
-    public boolean hasGems(Player player, double amount) {
+    public boolean hasGems(Player player, long amount) {
         if (getProfileData(player) == null)
             return false;
 
@@ -139,7 +139,7 @@ public class SimpleGemsAPI {
      * @param amount amount of gems to check
      * @return true - If the player has enough gems
      */
-    public boolean hasOfflineGems(OfflinePlayer player, double amount) {
+    public boolean hasOfflineGems(OfflinePlayer player, long amount) {
         return Methods.hasOfflineGems(player, amount);
     }
 
@@ -149,7 +149,7 @@ public class SimpleGemsAPI {
      * @param target the player who received the gems
      * @param amount amount of gems to give
      */
-    public void giveGems(Player target, double amount) {
+    public void giveGems(Player target, long amount) {
         if (getProfileData(target) == null)
             return;
 
@@ -171,7 +171,7 @@ public class SimpleGemsAPI {
      * @param target the player who received the gems
      * @param amount amount of gems to give
      */
-    public void giveGems(Player player, Player target, double amount) {
+    public void giveGems(Player player, Player target, long amount) {
         if (getProfileData(target) == null)
             return;
 
@@ -192,7 +192,7 @@ public class SimpleGemsAPI {
      * @param player the target player
      * @param amount amount of gems to give
      */
-    public void giveOfflineGems(OfflinePlayer player, double amount) {
+    public void giveOfflineGems(OfflinePlayer player, long amount) {
         Methods.giveOfflineGems(player, amount);
     }
 
@@ -202,7 +202,7 @@ public class SimpleGemsAPI {
      * @param target the target player
      * @param amount amount of gems to take
      */
-    public void takeGems(Player target, double amount) {
+    public void takeGems(Player target, long amount) {
         if (getProfileData(target) == null)
             return;
 
@@ -224,7 +224,7 @@ public class SimpleGemsAPI {
      * @param target the target player
      * @param amount amount of gems to take
      */
-    public void takeGems(Player player, Player target, double amount) {
+    public void takeGems(Player player, Player target, long amount) {
         if (getProfileData(target) == null)
             return;
 
@@ -245,7 +245,7 @@ public class SimpleGemsAPI {
      * @param target the target player
      * @param amount amount of gems to take
      */
-    public void takeOfflineGems(OfflinePlayer target, double amount) {
+    public void takeOfflineGems(OfflinePlayer target, long amount) {
         Methods.takeOfflineGems(target, amount);
     }
 
@@ -255,7 +255,7 @@ public class SimpleGemsAPI {
      * @param target the player who received the gems
      * @param amount amount of gems to set
      */
-    public void setGems(Player target, double amount) {
+    public void setGems(Player target, long amount) {
         if (getProfileData(target) == null)
             return;
 
@@ -277,7 +277,7 @@ public class SimpleGemsAPI {
      * @param target the player who received the gems
      * @param amount amount of gems to set
      */
-    public void setGems(Player player, Player target, double amount) {
+    public void setGems(Player player, Player target, long amount) {
         if (getProfileData(target) == null)
             return;
 
@@ -298,7 +298,7 @@ public class SimpleGemsAPI {
      * @param player the player who received the gems
      * @param amount amount of gems to set
      */
-    public void setOfflineGems(OfflinePlayer player, double amount) {
+    public void setOfflineGems(OfflinePlayer player, long amount) {
         Methods.setOfflineGems(player, amount);
     }
 
@@ -310,7 +310,7 @@ public class SimpleGemsAPI {
      * @param target the player who received the gems
      * @param amount amount of gems to pay
      */
-    public void payGems(Player player, Player target, double amount, boolean silent) {
+    public void payGems(Player player, Player target, long amount, boolean silent) {
         if (getProfileData(player) == null)
             return;
 
@@ -331,7 +331,7 @@ public class SimpleGemsAPI {
      * @param target the player who received the gems
      * @param amount amount of gems to pay
      */
-    public void payOfflineGems(Player player, OfflinePlayer target, double amount) {
+    public void payOfflineGems(Player player, OfflinePlayer target, long amount) {
         if (getProfileData(player) == null)
             return;
 
@@ -347,7 +347,7 @@ public class SimpleGemsAPI {
      * @param player the player who received the gems in item form
      * @param amount amount of gems to withdraw
      */
-    public void withdrawGems(Player player, double amount) {
+    public void withdrawGems(Player player, long amount) {
         if (getProfileData(player) == null)
             return;
 
@@ -369,7 +369,7 @@ public class SimpleGemsAPI {
      * @param player the player who will receive the gems
      * @param amount amount of gems to deposit
      */
-    public void depositGems(Player player, double amount) {
+    public void depositGems(Player player, long amount) {
         if (getProfileData(player) == null)
             return;
 
