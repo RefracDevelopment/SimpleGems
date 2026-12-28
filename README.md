@@ -4,7 +4,7 @@
 
 SimpleGems is a plugin that adds a custom gems economy into minecraft.
 
-[Spigot](https://www.spigotmc.org/resources/96827/) [Hangar](https://hangar.papermc.io/RefracDevelopment/SimpleGems/)
+[Spigot](https://www.spigotmc.org/resources/96827/) [Hangar](https://hangar.papermc.io/RefracDevelopment/SimpleGems/) [Modrinth](https://modrinth.com/plugin/simplegems)
 
 ### Dependencies
 
