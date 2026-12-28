@@ -4,8 +4,8 @@ import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -26,6 +26,32 @@ public class ConfigFile extends YamlConfiguration {
 
         try {
             this.load(this.file);
+
+            InputStream resource = plugin.getResource(name);
+            if (resource == null)
+                return;
+
+            YamlConfiguration defaults;
+            try (Reader reader = new InputStreamReader(resource, StandardCharsets.UTF_8)) {
+                defaults = YamlConfiguration.loadConfiguration(reader);
+            }
+
+            boolean changed = false;
+            for (String key : defaults.getKeys(true)) {
+                if (contains(key, true))
+                    continue;
+
+                if (defaults.isConfigurationSection(key))
+                    createSection(key);
+                else
+                    set(key, defaults.get(key));
+
+                setComments(key, defaults.getComments(key));
+                changed = true;
+            }
+
+            if (changed)
+                save(file);
         } catch (IOException | InvalidConfigurationException e) {
             e.printStackTrace();
         }

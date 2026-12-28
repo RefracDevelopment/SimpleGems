@@ -8,6 +8,9 @@
 # This file lets you change the name and aliases for the simplegems command.
 # If you edit the name/aliases in this file, you will need to restart the server to see all the changes applied properly.
 
+# Config version used for automated updating
+version: "1"
+
 name: gems
 aliases:
   - consolegems

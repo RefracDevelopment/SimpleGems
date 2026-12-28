@@ -25,6 +25,8 @@
 # [close] - Close the current menu
 # [back] - Go back to the last menu
 #---------------------------------------------------------------------------
+# Config version used for automated updating
+version: "1"
 
 # The locale to use in the /locale folder
 locale: "en_US"

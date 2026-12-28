@@ -7,7 +7,7 @@ import java.util.List;
 
 public class Locale {
 
-    private enum Strings {
+    private enum LocaleStrings {
         // Version
         VERSION("version", "1", "Config version used for automated updating"),
 
@@ -81,7 +81,7 @@ public class Locale {
         private final Object value;
         private final List<String> comments;
 
-        Strings(String key, Object value, String... comments) {
+        LocaleStrings(String key, Object value, String... comments) {
             this.key = key;
             this.value = value;
             this.comments = List.of(comments);
@@ -118,18 +118,13 @@ public class Locale {
         }
 
         plugin.setLocaleFile(new ConfigFile(plugin, "locale/" + localeType + ".yml"));
-
-        String version = plugin.getLocaleFile().getString("version", "");
-
-        if (version.isBlank() || !version.equals(Strings.VERSION.getValue()))
-            updateConfig();
     }
 
     public void updateConfig() {
         ConfigFile config = plugin.getLocaleFile();
         boolean changed = false;
 
-        for (Strings key : Strings.values()) {
+        for (LocaleStrings key : LocaleStrings.values()) {
             if (config.isSet(key.getKey()))
                 continue;
 

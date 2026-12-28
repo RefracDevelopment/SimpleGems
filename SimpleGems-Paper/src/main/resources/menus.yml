@@ -25,6 +25,9 @@
 # [close] - Close the current menu
 # [back] - Go back to last opened menu
 #---------------------------------------------------------------------------
+# Config version used for automated updating
+version: "1"
+
 categories:
   gems-menu:
     enabled: true
